@@ -126,6 +126,16 @@ class MementoTest {
         assertFalse(c.eAmico("altro"));
     }
 
+    @Test void filtriDellaGalleria() {
+        assertTrue(Filtro.TUTTE.accetta(false, "qualunque.png"));
+        assertFalse(Filtro.RICORDI.accetta(false, "qualunque.png"));
+        assertTrue(Filtro.MORTI.accetta(true, "2026-12-16_18-30-05_morte_2.png"));
+        assertTrue(Filtro.ACHIEVEMENT.accetta(true, "2026-12-16_18-30-05_progresso.png"));
+        assertTrue(Filtro.AMICI.accetta(true, "2026-12-16_18-30-05_con_Alex.png"));
+        assertFalse(Filtro.MORTI.accetta(true, "2026-12-16_18-30-05_con_morte.png"));
+        assertFalse(Filtro.AMICI.accetta(false, "2026-12-16_18-30-05_con_Alex.png"));
+    }
+
     @Test void configSalvataELetta() {
         Path f = dir.resolve("memento.json");
         assertEquals(5, Config.leggi(f).minuti);

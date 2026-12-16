@@ -1,6 +1,9 @@
 package it.mrdonteo.memento;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.client.KeyMapping;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -27,6 +30,13 @@ public final class MementoClient implements ClientModInitializer {
         archivio = new Archivio(gioco.resolve("screenshots").resolve("ricordi"));
         archivio.importa(gioco.resolve("ricordi"));
         ClientTickEvents.END_CLIENT_TICK.register(Scatti::tick);
+        KeyMapping galleria = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.memento.galleria", InputConstants.KEY_G,
+                KeyMapping.Category.register(Identifier.fromNamespaceAndPath("memento", "memento"))));
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            while (galleria.consumeClick()) {
+                if (mc.gui.screen() == null) mc.gui.setScreen(new Galleria());
+            }
+        });
         ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> mc.execute(() -> {
             Scatti.nuovoMondo();
             UnAnnoFa.cerca(mc);
