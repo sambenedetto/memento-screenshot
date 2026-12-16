@@ -30,11 +30,12 @@ public final class MementoClient implements ClientModInitializer {
         archivio = new Archivio(gioco.resolve("screenshots").resolve("ricordi"));
         archivio.importa(gioco.resolve("ricordi"));
         ClientTickEvents.END_CLIENT_TICK.register(Scatti::tick);
-        KeyMapping galleria = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.memento.galleria", InputConstants.KEY_G,
+        PulsantePausa.registra();
+        KeyMapping galleria = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.memento.galleria", InputConstants.UNKNOWN.getValue(),
                 KeyMapping.Category.register(Identifier.fromNamespaceAndPath("memento", "memento"))));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (galleria.consumeClick()) {
-                if (mc.gui.screen() == null) mc.gui.setScreen(new Galleria());
+                if (mc.gui.screen() == null) mc.gui.setScreen(new Galleria(null));
             }
         });
         ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> mc.execute(() -> {

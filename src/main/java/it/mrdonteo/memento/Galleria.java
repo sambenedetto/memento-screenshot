@@ -69,8 +69,16 @@ public final class Galleria extends Screen {
 
     private static final class Queue extends ConcurrentLinkedQueue<Pronta> {}
 
-    public Galleria() {
+    private final Screen dietro; // la schermata a cui tornare (il menu di pausa), o null
+
+    public Galleria(Screen dietro) {
         super(Component.literal("Memento"));
+        this.dietro = dietro;
+    }
+
+    @Override
+    public void onClose() {
+        minecraft.gui.setScreen(dietro);
     }
 
     @Override
@@ -350,7 +358,7 @@ public final class Galleria extends Screen {
 
     @Override
     public boolean isPauseScreen() {
-        return false;
+        return dietro != null;
     }
 
     @Override

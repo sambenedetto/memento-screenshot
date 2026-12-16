@@ -17,6 +17,8 @@ Mod Fabric solo client per Minecraft 26.3, autore MrDonTeo. Si compila con `.\co
 
 - **2026-12-16** – 1.1.0: foto con gli amici (`Amicizie`, nickname in Mod Menu, vicino + inquadrato per 5 secondi, una ogni 30 minuti per amico) e galleria in gioco col tasto G (`Galleria`, miniature in `memento-miniature/`, filtri). Compila e i test passano, **mai provate nel gioco**.
 
+- **2026-12-16** – 1.2.0 (galleria della 1.1.0 provata dall'utente): icona nel menu Esc che apre la galleria, tasto non assegnato di serie, icona della mod. Da provare nel gioco.
+
 ## Cose aperte
 - Provati dall'utente: morte e achievement. Da provare: timer (1.0.1), scatti senza HUD, ricordo di un anno fa.
 - L'utente gioca con Lunar Client: da provare lì (Fabric dentro Lunar, possibili conflitti con le sue mod).
