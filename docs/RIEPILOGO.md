@@ -11,6 +11,7 @@ Mod Fabric solo client per Minecraft 26.3, autore MrDonTeo. Si compila con `.\co
 
 ## Cose aperte
 - Mai avviata nel gioco: provare scatti con e senza HUD, momenti speciali, schermata delle impostazioni, ricordo di un anno fa.
+- L'utente gioca con Lunar Client: da provare lì (Fabric dentro Lunar, possibili conflitti con le sue mod).
 - Boss dei dungeon di projectx: per il client sono mob normali, servirebbe un segnale da PokeMorph.
 - Dopo: galleria, timelapse, scarto dei doppioni, Modrinth.
 
