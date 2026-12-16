@@ -364,7 +364,7 @@ public final class Galleria extends Screen {
             return true;
         }
         if (super.mouseClicked(e, doppio)) return true;
-        if (e.button() == 0 && e.x() >= width - 10 && e.y() >= ALTO && e.y() < height - BASSO && scorrimentoMassimo() > 0) {
+        if (e.button() == InputConstants.MOUSE_BUTTON_LEFT && e.x() >= width - 10 && e.y() >= ALTO && e.y() < height - BASSO && scorrimentoMassimo() > 0) {
             int y0 = yCursore(), h = altezzaCursore();
             presa = e.y() >= y0 && e.y() < y0 + h ? e.y() - y0 : h / 2.0; // fuori dal cursore: salta lì
             trascino = true;

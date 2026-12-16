@@ -23,6 +23,8 @@ Mod Fabric solo client per Minecraft 26.3, autore MrDonTeo. Si compila con `.\co
 
 - **2026-12-16** – 1.3.1: barra di scorrimento nella galleria (si trascina o si clicca). Da provare nel gioco.
 
+- **2026-12-16** – 1.3.2: la barra della galleria non si trascinava (nella 26.3 il tasto sinistro è 1, non 0: usare `InputConstants.MOUSE_BUTTON_LEFT`). Da provare nel gioco.
+
 ## Cose aperte
 - Provati dall'utente: morte e achievement. Da provare: timer (1.0.1), scatti senza HUD, ricordo di un anno fa.
 - L'utente gioca con Lunar Client: da provare lì (Fabric dentro Lunar, possibili conflitti con le sue mod).
