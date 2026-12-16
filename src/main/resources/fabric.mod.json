@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "memento",
+  "version": "${version}",
+  "name": "Memento",
+  "description": "Scatta in silenzio i ricordi delle tue partite: ogni pochi minuti, quando muori, quando sblocchi un progresso e quando batti un boss.",
+  "authors": ["MrDonTeo"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["it.mrdonteo.memento.MementoClient"],
+    "modmenu": ["it.mrdonteo.memento.ModMenuIntegrazione"]
+  },
+  "mixins": [],
+  "depends": {
+    "fabricloader": ">=0.19",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "modmenu": "*",
+    "cloth-config": "*"
+  }
+}
