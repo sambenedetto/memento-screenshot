@@ -13,6 +13,8 @@ Mod Fabric solo client per Minecraft 26.3, autore MrDonTeo. Si compila con `.\co
 
 - **2026-12-16** – 1.0.2 (il timer della 1.0.1 è provato dall'utente): il tempo scorre anche da fermi e da AFK lo scatto aspetta il ritorno (0 minuti = scatta sempre); foto tutte in `screenshots/ricordi/`, senza divisione per server o mese, quelle vecchie vengono spostate all'avvio. «Un anno fa» cerca tra tutte le foto. Da provare nel gioco.
 
+- **2026-12-16** – 1.0.3: in alt-tab il timer continua e scatta, anche col menu di pausa aperto dalla perdita del focus. Da provare nel gioco.
+
 ## Cose aperte
 - Provati dall'utente: morte e achievement. Da provare: timer (1.0.1), scatti senza HUD, ricordo di un anno fa.
 - L'utente gioca con Lunar Client: da provare lì (Fabric dentro Lunar, possibili conflitti con le sue mod).

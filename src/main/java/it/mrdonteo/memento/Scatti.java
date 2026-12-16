@@ -90,8 +90,10 @@ public final class Scatti {
 
         boolean siMuove = p.getX() != x || p.getY() != y || p.getZ() != z || p.getYRot() != giro || p.getXRot() != alzo;
         x = p.getX(); y = p.getY(); z = p.getZ(); giro = p.getYRot(); alzo = p.getXRot();
-        boolean fotografabile = mc.isWindowActive() && mc.gui.screen() == null && !morto && motivo == null;
-        if (c.scattiATempo && orologio.tick(!mc.isPaused(), fotografabile, siMuove, c.minuti, c.minutiAfk)) {
+        // in alt-tab si continua a contare e a scattare, anche se Minecraft ha aperto da solo il menu di pausa
+        boolean fuori = !mc.isWindowActive();
+        boolean fotografabile = (mc.gui.screen() == null || fuori) && !morto && motivo == null;
+        if (c.scattiATempo && orologio.tick(!mc.isPaused() || fuori, fotografabile, siMuove, c.minuti, c.minutiAfk)) {
             prenota("tempo", 0);
         }
         if (++diario >= 600) { // ogni 30 secondi, solo nel log: serve a capire se il timer conta

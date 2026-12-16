@@ -11,7 +11,7 @@ public final class Orologio {
      * lo scatto resta in attesa e parte appena torna.
      *
      * @param corre       nel mondo e non in pausa
-     * @param fotografabile finestra in primo piano, nessuna schermata aperta, non morto
+     * @param fotografabile nessuna schermata aperta (o gioco in alt-tab), non morto
      * @param siMuove     il giocatore si è mosso o ha girato la visuale in questo tick
      * @param minutiAfk   dopo quanti minuti da fermo non si scatta più (0 = mai)
      * @return true se in questo tick va fatto lo scatto a tempo

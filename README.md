@@ -7,7 +7,7 @@ Mod per Fabric (Minecraft 26.3) di **MrDonTeo**: scatta in silenzio i ricordi de
 - «Un anno fa eri qui» quando entri in gioco e c'è una foto di un anno prima.
 
 ## Installazione
-Nella cartella `mods`: `memento-1.0.2+26.3.jar`, Fabric API e, per le impostazioni in gioco, Mod Menu e Cloth Config.
+Nella cartella `mods`: `memento-1.0.3+26.3.jar`, Fabric API e, per le impostazioni in gioco, Mod Menu e Cloth Config.
 
 Le foto finiscono in `.minecraft/screenshots/ricordi/`.
 
