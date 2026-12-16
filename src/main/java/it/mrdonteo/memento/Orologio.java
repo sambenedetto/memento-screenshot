@@ -6,7 +6,7 @@ public final class Orologio {
     private long fermo;
 
     /**
-     * @param inGioco   nel mondo, senza menu né pausa, con la finestra in primo piano
+     * @param inGioco   nel mondo, non in pausa, con la finestra in primo piano (chat e inventario contano)
      * @param siMuove   il giocatore si è mosso o ha girato la visuale in questo tick
      * @return true se in questo tick va fatto lo scatto a tempo
      */
@@ -19,8 +19,12 @@ public final class Orologio {
         return true;
     }
 
-    public void azzera() {
-        giocati = 0;
+    /** Cambio di mondo o di server: il tempo già giocato resta, si azzera solo il conteggio AFK. */
+    public void nuovoMondo() {
         fermo = 0;
+    }
+
+    public long secondiGiocati() {
+        return giocati / 20;
     }
 }

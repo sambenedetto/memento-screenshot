@@ -26,7 +26,14 @@ class MementoTest {
         assertEquals(2, scatti(o, 12000, true, true));
     }
 
-    @Test void nonScattaNeiMenu() {
+    @Test void ilCambioDiServerNonAzzeraIlTempo() {
+        Orologio o = new Orologio();
+        assertEquals(0, scatti(o, 4000, true, true));
+        o.nuovoMondo();
+        assertEquals(1, scatti(o, 2000, true, true));
+    }
+
+    @Test void nonContaInPausa() {
         assertEquals(0, scatti(new Orologio(), 20000, false, true));
     }
 

@@ -37,6 +37,8 @@ public final class Scatti {
     private static volatile boolean pieno;
     private static boolean avvisato;
     private static int controlloSpazio;
+    private static boolean tempoScaduto;
+    private static int diario;
 
     private Scatti() {}
 
@@ -49,7 +51,7 @@ public final class Scatti {
     }
 
     public static void nuovoMondo() {
-        orologio.azzera();
+        orologio.nuovoMondo();
         bossVisti.clear();
         motivo = null;
         eraMorto = false;
@@ -89,9 +91,18 @@ public final class Scatti {
 
         boolean siMuove = p.getX() != x || p.getY() != y || p.getZ() != z || p.getYRot() != giro || p.getXRot() != alzo;
         x = p.getX(); y = p.getY(); z = p.getZ(); giro = p.getYRot(); alzo = p.getXRot();
-        boolean inGioco = mc.isWindowActive() && !mc.isPaused() && mc.gui.screen() == null && !morto;
-        if (orologio.tick(inGioco, siMuove, c.minuti, c.minutiAfk) && c.scattiATempo && motivo == null) {
+        boolean inGioco = mc.isWindowActive() && !mc.isPaused() && !morto;
+        if (orologio.tick(inGioco, siMuove, c.minuti, c.minutiAfk) && c.scattiATempo) tempoScaduto = true;
+        if (!c.scattiATempo) tempoScaduto = false;
+        // se il tempo scade con chat o inventario aperti, lo scatto aspetta che si chiudano
+        if (tempoScaduto && motivo == null && mc.gui.screen() == null && !morto) {
+            tempoScaduto = false;
             prenota("tempo", 0);
+        }
+        if (++diario >= 600) { // ogni 30 secondi, solo nel log: serve a capire se il timer conta
+            diario = 0;
+            MementoClient.LOG.info("Timer: {}s su {}s (finestra attiva: {}, pausa: {}, schermata aperta: {}, spazio pieno: {})",
+                    orologio.secondiGiocati(), c.minuti * 60, mc.isWindowActive(), mc.isPaused(), mc.gui.screen() != null, pieno);
         }
         if (motivo != null && attesa > 0) attesa--;
     }
