@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "it.mrdonteo.memento.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["FotogrammaMixin", "ProgressiMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

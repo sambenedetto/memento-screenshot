@@ -11,7 +11,7 @@
     "client": ["it.mrdonteo.memento.MementoClient"],
     "modmenu": ["it.mrdonteo.memento.ModMenuIntegrazione"]
   },
-  "mixins": [],
+  "mixins": ["memento.mixins.json"],
   "depends": {
     "fabricloader": ">=0.19",
     "minecraft": "~26.3",
