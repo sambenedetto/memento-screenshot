@@ -25,9 +25,8 @@ public final class UnAnnoFa implements HudElement {
 
     public static void cerca(Minecraft mc) {
         if (!MementoClient.config.attiva || !MementoClient.config.unAnnoFa) return;
-        String luogo = Scatti.luogo(mc);
         Scatti.inSottofondo(() -> {
-            Path file = MementoClient.archivio.unAnnoFa(luogo, LocalDate.now()).orElse(null);
+            Path file = MementoClient.archivio.unAnnoFa(LocalDate.now()).orElse(null);
             if (file == null) return;
             try (InputStream in = Files.newInputStream(file)) {
                 NativeImage immagine = NativeImage.read(in);

@@ -34,7 +34,7 @@ public final class Config {
         }
         if (c == null) c = new Config();
         c.minuti = Math.clamp(c.minuti, 1, 120);
-        c.minutiAfk = Math.clamp(c.minutiAfk, 1, 120);
+        c.minutiAfk = Math.clamp(c.minutiAfk, 0, 120);
         c.spazioMassimoGb = Math.clamp(c.spazioMassimoGb, 1, 500);
         return c;
     }

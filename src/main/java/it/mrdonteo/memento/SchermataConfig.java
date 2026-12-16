@@ -22,7 +22,7 @@ final class SchermataConfig {
         si(quando, e, "Mod attiva", c.attiva, serie.attiva, v -> c.attiva = v);
         si(quando, e, "Scatti a tempo", c.scattiATempo, serie.scattiATempo, v -> c.scattiATempo = v);
         numero(quando, e, "Ogni quanti minuti", c.minuti, serie.minuti, 1, 120, v -> c.minuti = v);
-        numero(quando, e, "Fermati se sono AFK da (minuti)", c.minutiAfk, serie.minutiAfk, 1, 120, v -> c.minutiAfk = v);
+        numero(quando, e, "Non scattare se sono AFK da (minuti, 0 = scatta sempre)", c.minutiAfk, serie.minutiAfk, 0, 120, v -> c.minutiAfk = v);
         si(quando, e, "Quando muoio", c.morte, serie.morte, v -> c.morte = v);
         si(quando, e, "Quando prendo un achievement", c.progressi, serie.progressi, v -> c.progressi = v);
         si(quando, e, "Quando batto Drago o Wither", c.boss, serie.boss, v -> c.boss = v);

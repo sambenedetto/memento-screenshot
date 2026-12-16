@@ -37,7 +37,6 @@ public final class Scatti {
     private static volatile boolean pieno;
     private static boolean avvisato;
     private static int controlloSpazio;
-    private static boolean tempoScaduto;
     private static int diario;
 
     private Scatti() {}
@@ -91,12 +90,8 @@ public final class Scatti {
 
         boolean siMuove = p.getX() != x || p.getY() != y || p.getZ() != z || p.getYRot() != giro || p.getXRot() != alzo;
         x = p.getX(); y = p.getY(); z = p.getZ(); giro = p.getYRot(); alzo = p.getXRot();
-        boolean inGioco = mc.isWindowActive() && !mc.isPaused() && !morto;
-        if (orologio.tick(inGioco, siMuove, c.minuti, c.minutiAfk) && c.scattiATempo) tempoScaduto = true;
-        if (!c.scattiATempo) tempoScaduto = false;
-        // se il tempo scade con chat o inventario aperti, lo scatto aspetta che si chiudano
-        if (tempoScaduto && motivo == null && mc.gui.screen() == null && !morto) {
-            tempoScaduto = false;
+        boolean fotografabile = mc.isWindowActive() && mc.gui.screen() == null && !morto && motivo == null;
+        if (c.scattiATempo && orologio.tick(!mc.isPaused(), fotografabile, siMuove, c.minuti, c.minutiAfk)) {
             prenota("tempo", 0);
         }
         if (++diario >= 600) { // ogni 30 secondi, solo nel log: serve a capire se il timer conta
@@ -114,12 +109,11 @@ public final class Scatti {
         if (mc.player == null || mc.level == null) return;
         String perche = motivo;
         motivo = null;
-        String luogo = luogo(mc);
         LocalDateTime quando = LocalDateTime.now();
         try {
             Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), immagine -> SCRITTURA.execute(() -> {
                 try (immagine) {
-                    Path file = MementoClient.archivio.nuovoFile(luogo, perche, quando);
+                    Path file = MementoClient.archivio.nuovoFile(perche, quando);
                     immagine.writeToFile(file);
                 } catch (IOException | RuntimeException e) {
                     MementoClient.LOG.warn("Scatto non salvato: {}", e.toString());
@@ -128,12 +122,6 @@ public final class Scatti {
         } catch (RuntimeException e) {
             MementoClient.LOG.warn("Scatto non riuscito: {}", e.toString());
         }
-    }
-
-    public static String luogo(Minecraft mc) {
-        if (mc.isLocalServer() && mc.getSingleplayerServer() != null) return mc.getSingleplayerServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize().getFileName().toString();
-        if (mc.getCurrentServer() != null) return mc.getCurrentServer().ip;
-        return "sconosciuto";
     }
 
     static void inSottofondo(Runnable r) {

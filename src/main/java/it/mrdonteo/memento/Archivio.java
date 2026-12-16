@@ -10,13 +10,12 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
-import java.util.Locale;
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-/** Dove finiscono le foto: ricordi/<mondo o server>/<anno-mese>/<data_ora_motivo>.png. Non cancella mai niente. */
+/** Dove finiscono le foto: screenshots/ricordi/<data_ora_motivo>.png, tutte insieme. Non cancella mai niente. */
 public final class Archivio {
-    private static final DateTimeFormatter MESE = DateTimeFormatter.ofPattern("yyyy-MM");
     private static final DateTimeFormatter ORA = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
 
     private final Path radice;
@@ -25,21 +24,33 @@ public final class Archivio {
         this.radice = radice;
     }
 
-    static String pulisci(String nome) {
-        if (nome == null) return "sconosciuto";
-        String s = nome.toLowerCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}._-]+", "_").replaceAll("^[._]+|[._]+$", "");
-        if (s.isEmpty()) return "sconosciuto";
-        if (s.matches("(con|prn|aux|nul|com\\d|lpt\\d)(\\..*)?")) s = "x_" + s;
-        return s.length() > 60 ? s.substring(0, 60) : s;
+    public Path nuovoFile(String motivo, LocalDateTime quando) throws IOException {
+        Files.createDirectories(radice);
+        return libero(ORA.format(quando) + "_" + motivo);
     }
 
-    public Path nuovoFile(String luogo, String motivo, LocalDateTime quando) throws IOException {
-        Path cartella = radice.resolve(pulisci(luogo)).resolve(MESE.format(quando));
-        Files.createDirectories(cartella);
-        String base = ORA.format(quando) + "_" + motivo;
-        Path f = cartella.resolve(base + ".png");
-        for (int i = 2; Files.exists(f); i++) f = cartella.resolve(base + "_" + i + ".png");
+    private Path libero(String base) {
+        Path f = radice.resolve(base + ".png");
+        for (int i = 2; Files.exists(f); i++) f = radice.resolve(base + "_" + i + ".png");
         return f;
+    }
+
+    /** Porta nella cartella unica le foto delle versioni vecchie (divise per server e mese). Sposta soltanto, senza sovrascrivere. */
+    public int importa(Path vecchia) {
+        if (!Files.isDirectory(vecchia)) return 0;
+        int spostate = 0;
+        try (Stream<Path> s = Files.walk(vecchia)) {
+            List<Path> foto = s.filter(Files::isRegularFile).filter(p -> p.getFileName().toString().endsWith(".png")).toList();
+            Files.createDirectories(radice);
+            for (Path p : foto) {
+                String n = p.getFileName().toString();
+                Files.move(p, libero(n.substring(0, n.length() - 4)));
+                spostate++;
+            }
+        } catch (IOException | UncheckedIOException e) {
+            MementoClient.LOG.warn("Foto vecchie non spostate del tutto: {}", e.toString());
+        }
+        return spostate;
     }
 
     public long occupati() {
@@ -51,12 +62,11 @@ public final class Archivio {
         }
     }
 
-    /** La foto di quel mondo o server più vicina a un anno fa (al massimo 3 giorni di differenza). */
-    public Optional<Path> unAnnoFa(String luogo, LocalDate oggi) {
-        Path cartella = radice.resolve(pulisci(luogo));
-        if (!Files.isDirectory(cartella)) return Optional.empty();
+    /** La foto più vicina a un anno fa (al massimo 3 giorni di differenza). */
+    public Optional<Path> unAnnoFa(LocalDate oggi) {
+        if (!Files.isDirectory(radice)) return Optional.empty();
         LocalDate bersaglio = oggi.minusYears(1);
-        try (Stream<Path> s = Files.walk(cartella, 2)) {
+        try (Stream<Path> s = Files.list(radice)) {
             return s.filter(p -> p.getFileName().toString().endsWith(".png"))
                     .filter(p -> distanza(p, bersaglio) <= 3)
                     .min(Comparator.comparingLong((Path p) -> distanza(p, bersaglio)).thenComparing(Path::toString));

@@ -23,7 +23,9 @@ public final class MementoClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         config = Config.leggi(fileConfig());
-        archivio = new Archivio(FabricLoader.getInstance().getGameDir().resolve("ricordi"));
+        Path gioco = FabricLoader.getInstance().getGameDir();
+        archivio = new Archivio(gioco.resolve("screenshots").resolve("ricordi"));
+        archivio.importa(gioco.resolve("ricordi"));
         ClientTickEvents.END_CLIENT_TICK.register(Scatti::tick);
         ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> mc.execute(() -> {
             Scatti.nuovoMondo();
