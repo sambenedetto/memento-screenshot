@@ -55,6 +55,8 @@ public final class Galleria extends Screen {
     private List<Foto> ultimeTutte;
     private Filtro filtro = Filtro.MIE;
     private double scorrimento;
+    private boolean trascino;   // la barra di scorrimento è presa col mouse
+    private double presa;       // distanza tra il mouse e il bordo alto del cursore
 
     private final Queue pronte = new Queue();
     private final Set<Path> richieste = new HashSet<>();
@@ -212,7 +214,7 @@ public final class Galleria extends Screen {
     }
 
     private int colonne() {
-        return Math.max(1, (width - SPAZIO) / (CELLA_W + SPAZIO));
+        return Math.max(1, (width - SPAZIO - 16) / (CELLA_W + SPAZIO)); // 16: posto per la barra
     }
 
     private int margine() {
@@ -222,6 +224,46 @@ public final class Galleria extends Screen {
     private double scorrimentoMassimo() {
         int righe = (mostrate.size() + colonne() - 1) / colonne();
         return Math.max(0, righe * (CELLA_H + SPAZIO) - (height - ALTO - BASSO));
+    }
+
+    private int altezzaCursore() {
+        int binario = height - ALTO - BASSO;
+        return Math.min(binario, Math.max(20, (int) (binario * (binario / (binario + scorrimentoMassimo())))));
+    }
+
+    private int yCursore() {
+        double max = scorrimentoMassimo();
+        return ALTO + (max <= 0 ? 0 : (int) ((height - ALTO - BASSO - altezzaCursore()) * scorrimento / max));
+    }
+
+    private void scorriCon(double mouseY) {
+        int corsa = height - ALTO - BASSO - altezzaCursore();
+        if (corsa > 0) scorrimento = Math.clamp((mouseY - presa - ALTO) / corsa, 0, 1) * scorrimentoMassimo();
+    }
+
+    private void disegnaBarra(GuiGraphicsExtractor g, int mx) {
+        if (scorrimentoMassimo() <= 0) return;
+        int x = width - 7, y = yCursore();
+        g.fill(x, ALTO, x + 5, height - BASSO, 0x60000000);
+        g.fill(x, y, x + 5, y + altezzaCursore(), trascino || mx >= width - 10 ? 0xFFFFD75E : 0xFFA0A0A0);
+    }
+
+    @Override
+    public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
+        if (trascino) {
+            scorriCon(e.y());
+            return true;
+        }
+        return super.mouseDragged(e, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent e) {
+        if (trascino) {
+            trascino = false;
+            return true;
+        }
+        return super.mouseReleased(e);
     }
 
     @Override
@@ -266,6 +308,7 @@ public final class Galleria extends Screen {
             else dentro(g, m, x, y, CELLA_W, CELLA_H);
         }
         g.disableScissor();
+        disegnaBarra(g, mx);
         g.centeredText(font, Component.translatable("memento.galleria.quante", mostrate.size()), width / 2, height - 13, 0xFF909090);
     }
 
@@ -321,6 +364,13 @@ public final class Galleria extends Screen {
             return true;
         }
         if (super.mouseClicked(e, doppio)) return true;
+        if (e.button() == 0 && e.x() >= width - 10 && e.y() >= ALTO && e.y() < height - BASSO && scorrimentoMassimo() > 0) {
+            int y0 = yCursore(), h = altezzaCursore();
+            presa = e.y() >= y0 && e.y() < y0 + h ? e.y() - y0 : h / 2.0; // fuori dal cursore: salta lì
+            trascino = true;
+            scorriCon(e.y());
+            return true;
+        }
         double x = e.x() - margine(), y = e.y() - ALTO + scorrimento;
         if (e.y() < ALTO || e.y() >= height - BASSO || x < 0 || y < 0) return false;
         int c = (int) (x / (CELLA_W + SPAZIO)), r = (int) (y / (CELLA_H + SPAZIO));
