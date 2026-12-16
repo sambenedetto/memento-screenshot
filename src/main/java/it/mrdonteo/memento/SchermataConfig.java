@@ -31,6 +31,14 @@ final class SchermataConfig {
         si(come, e, "Con HUD e chat", c.conHud, serie.conHud, v -> c.conHud = v);
         si(come, e, "Mostra «Un anno fa eri qui»", c.unAnnoFa, serie.unAnnoFa, v -> c.unAnnoFa = v);
         numero(come, e, "Spazio massimo (GB)", c.spazioMassimoGb, serie.spazioMassimoGb, 1, 500, v -> c.spazioMassimoGb = v);
+
+        ConfigCategory amici = b.getOrCreateCategory(t("Amici"));
+        si(amici, e, "Foto con gli amici", c.fotoAmici, serie.fotoAmici, v -> c.fotoAmici = v);
+        amici.addEntry(e.startStrList(t("Nickname degli amici"), c.amici).setDefaultValue(serie.amici)
+                .setExpanded(true).setSaveConsumer(v -> c.amici = new java.util.ArrayList<>(v)).build());
+        numero(amici, e, "Distanza massima (blocchi)", c.distanzaAmici, serie.distanzaAmici, 2, 64, v -> c.distanzaAmici = v);
+        numero(amici, e, "Per quanti secondi devi guardarlo", c.secondiAmici, serie.secondiAmici, 1, 60, v -> c.secondiAmici = v);
+        numero(amici, e, "Minuti tra due foto con lo stesso amico", c.minutiTraFotoAmico, serie.minutiTraFotoAmico, 1, 1440, v -> c.minutiTraFotoAmico = v);
         return b.build();
     }
 

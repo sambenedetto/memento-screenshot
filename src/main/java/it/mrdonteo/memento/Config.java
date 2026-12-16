@@ -20,6 +20,11 @@ public final class Config {
     public boolean conHud = true;
     public boolean unAnnoFa = true;
     public int spazioMassimoGb = 10;
+    public boolean fotoAmici = true;
+    public java.util.List<String> amici = new java.util.ArrayList<>();
+    public int distanzaAmici = 8;
+    public int secondiAmici = 5;
+    public int minutiTraFotoAmico = 30;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -36,7 +41,16 @@ public final class Config {
         c.minuti = Math.clamp(c.minuti, 1, 120);
         c.minutiAfk = Math.clamp(c.minutiAfk, 0, 120);
         c.spazioMassimoGb = Math.clamp(c.spazioMassimoGb, 1, 500);
+        c.distanzaAmici = Math.clamp(c.distanzaAmici, 2, 64);
+        c.secondiAmici = Math.clamp(c.secondiAmici, 1, 60);
+        c.minutiTraFotoAmico = Math.clamp(c.minutiTraFotoAmico, 1, 1440);
+        if (c.amici == null) c.amici = new java.util.ArrayList<>();
         return c;
+    }
+
+    public boolean eAmico(String nome) {
+        for (String a : amici) if (a != null && a.strip().equalsIgnoreCase(nome)) return true;
+        return false;
     }
 
     public void salva(Path file) {

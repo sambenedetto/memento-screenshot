@@ -28,6 +28,7 @@ public final class Scatti {
     });
 
     private static final Orologio orologio = new Orologio();
+    private static final Amicizie amicizie = new Amicizie();
     private static final Set<UUID> bossVisti = new HashSet<>();
     private static String motivo;
     private static int attesa;
@@ -51,6 +52,7 @@ public final class Scatti {
 
     public static void nuovoMondo() {
         orologio.nuovoMondo();
+        amicizie.nuovoMondo();
         bossVisti.clear();
         motivo = null;
         eraMorto = false;
@@ -88,6 +90,16 @@ public final class Scatti {
             }
         }
 
+        if (c.fotoAmici && !c.amici.isEmpty()) {
+            boolean libero = motivo == null && mc.gui.screen() == null && mc.isWindowActive() && !morto && !pieno;
+            long adesso = System.currentTimeMillis();
+            amicizie.tick(libero ? inquadrati(mc, p, c) : java.util.List.of(), adesso, c.secondiAmici, c.minutiTraFotoAmico)
+                    .ifPresent(nome -> {
+                        prenota("con_" + nome.replaceAll("[^A-Za-z0-9_]", ""), 0);
+                        amicizie.fotografato(nome, adesso);
+                    });
+        }
+
         boolean siMuove = p.getX() != x || p.getY() != y || p.getZ() != z || p.getYRot() != giro || p.getXRot() != alzo;
         x = p.getX(); y = p.getY(); z = p.getZ(); giro = p.getYRot(); alzo = p.getXRot();
         // in alt-tab si continua a contare e a scattare, anche se Minecraft ha aperto da solo il menu di pausa
@@ -102,6 +114,23 @@ public final class Scatti {
                     orologio.secondiGiocati(), c.minuti * 60, mc.isWindowActive(), mc.isPaused(), mc.gui.screen() != null, pieno);
         }
         if (motivo != null && attesa > 0) attesa--;
+    }
+
+    /** Gli amici vicini, dentro l'inquadratura e non coperti da un muro. */
+    private static java.util.List<String> inquadrati(Minecraft mc, LocalPlayer p, Config c) {
+        java.util.List<String> nomi = new java.util.ArrayList<>();
+        double max = (double) c.distanzaAmici * c.distanzaAmici;
+        for (var altro : mc.level.players()) {
+            if (altro == p || altro.isInvisible() || altro.isSpectator() || altro.isDeadOrDying()) continue;
+            if (p.distanceToSqr(altro) > max) continue;
+            String nome = altro.getGameProfile().name();
+            if (nome == null || !c.eAmico(nome)) continue;
+            var verso = altro.getBoundingBox().getCenter().subtract(p.getEyePosition());
+            if (verso.lengthSqr() > 0.01 && verso.normalize().dot(p.getLookAngle()) < 0.82) continue; // circa 35 gradi
+            if (!p.hasLineOfSight(altro)) continue;
+            nomi.add(nome);
+        }
+        return nomi;
     }
 
     /** Chiamato dai mixin a fine disegno: con HUD a fine fotogramma, senza HUD subito dopo il mondo. */

@@ -91,6 +91,41 @@ class MementoTest {
         assertEquals(lontana, a.unAnnoFa(LocalDate.of(2026, 6, 1)).orElseThrow());
     }
 
+    private String amico(Amicizie a, int tick, long ms, String... nomi) {
+        String ultimo = null;
+        for (int i = 0; i < tick; i++) ultimo = a.tick(java.util.List.of(nomi), ms, 5, 30).orElse(null);
+        return ultimo;
+    }
+
+    @Test void fotoSoloDopoCinqueSecondiInsieme() {
+        Amicizie a = new Amicizie();
+        assertNull(amico(a, 99, 0, "Alex"));
+        assertEquals("Alex", amico(a, 1, 0, "Alex"));
+    }
+
+    @Test void chiPassaEBastaNonVieneFotografato() {
+        Amicizie a = new Amicizie();
+        assertNull(amico(a, 80, 0, "Alex"));
+        assertNull(amico(a, Amicizie.TOLLERANZA_TICK + 1, 0));
+        assertNull(amico(a, 80, 0, "Alex"));
+    }
+
+    @Test void unaFotoOgniMezzoraPerAmico() {
+        Amicizie a = new Amicizie();
+        assertEquals("Alex", amico(a, 100, 0, "Alex"));
+        a.fotografato("Alex", 0);
+        assertNull(amico(a, 400, 29 * 60_000L, "Alex"));
+        assertEquals("Alex", amico(a, 1, 30 * 60_000L, "Alex"));
+        assertEquals("Luca", amico(a, 100, 1000, "Luca"));
+    }
+
+    @Test void nicknameSenzaBadareAlleMaiuscole() {
+        Config c = new Config();
+        c.amici.add(" KidYugi ");
+        assertTrue(c.eAmico("kidyugi"));
+        assertFalse(c.eAmico("altro"));
+    }
+
     @Test void configSalvataELetta() {
         Path f = dir.resolve("memento.json");
         assertEquals(5, Config.leggi(f).minuti);
