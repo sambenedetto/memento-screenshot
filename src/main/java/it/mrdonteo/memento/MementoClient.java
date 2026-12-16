@@ -27,8 +27,9 @@ public final class MementoClient implements ClientModInitializer {
     public void onInitializeClient() {
         config = Config.leggi(fileConfig());
         Path gioco = FabricLoader.getInstance().getGameDir();
-        archivio = new Archivio(gioco.resolve("screenshots").resolve("ricordi"));
+        archivio = new Archivio(gioco.resolve("screenshots").resolve(Archivio.CARTELLA));
         archivio.importa(gioco.resolve("ricordi"));
+        archivio.importa(gioco.resolve("screenshots").resolve("ricordi"));
         ClientTickEvents.END_CLIENT_TICK.register(Scatti::tick);
         PulsantePausa.registra();
         KeyMapping galleria = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.memento.galleria", InputConstants.UNKNOWN.getValue(),

@@ -14,9 +14,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-/** Dove finiscono le foto: screenshots/ricordi/<data_ora_motivo>.png, tutte insieme. Non cancella mai niente. */
+/** Dove finiscono le foto: screenshots/Memento/<data_ora_motivo>.png, tutte insieme. Non cancella mai niente. */
 public final class Archivio {
     private static final DateTimeFormatter ORA = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
+
+    /** Il nome della cartella delle foto della mod, dentro screenshots. */
+    static final String CARTELLA = "Memento";
 
     private final Path radice;
 
@@ -47,10 +50,25 @@ public final class Archivio {
                 Files.move(p, libero(n.substring(0, n.length() - 4)));
                 spostate++;
             }
+            eliminaSeVuote(vecchia);
         } catch (IOException | UncheckedIOException e) {
             MementoClient.LOG.warn("Foto vecchie non spostate del tutto: {}", e.toString());
         }
         return spostate;
+    }
+
+    /** Toglie le cartelle vecchie solo se sono rimaste completamente vuote. */
+    private static void eliminaSeVuote(Path dir) throws IOException {
+        List<Path> cartelle;
+        try (Stream<Path> s = Files.walk(dir)) {
+            cartelle = s.filter(Files::isDirectory).sorted(Comparator.reverseOrder()).toList();
+        }
+        for (Path c : cartelle) {
+            try (Stream<Path> dentro = Files.list(c)) {
+                if (dentro.findAny().isPresent()) continue;
+            }
+            Files.delete(c);
+        }
     }
 
     public long occupati() {

@@ -127,6 +127,11 @@ class MementoTest {
     }
 
     @Test void filtriDellaGalleria() {
+        assertSame(Filtro.MIE, Filtro.values()[0]);
+        assertTrue(Filtro.MIE.accetta(false, "2025-07-18_14.31.18.png"));
+        assertTrue(Filtro.MIE.accetta(false, "2025-07-18_14.31.18_2.png"));
+        assertFalse(Filtro.MIE.accetta(false, "death_2025-08-02_02.27.39.png"));
+        assertFalse(Filtro.MIE.accetta(true, "2026-12-16_18-30-05_tempo.png"));
         assertTrue(Filtro.TUTTE.accetta(false, "qualunque.png"));
         assertFalse(Filtro.RICORDI.accetta(false, "qualunque.png"));
         assertTrue(Filtro.MORTI.accetta(true, "2026-12-16_18-30-05_morte_2.png"));

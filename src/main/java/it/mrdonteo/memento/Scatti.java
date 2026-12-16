@@ -72,7 +72,7 @@ public final class Scatti {
         if (pieno && !avvisato) {
             avvisato = true;
             SystemToast.add(mc.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
-                    Component.literal("Memento"), Component.literal("Spazio per i ricordi finito: alza il limite o sposta le foto."));
+                    Component.literal("Memento"), Component.translatable("memento.pieno"));
         }
         if (!pieno) avvisato = false;
 

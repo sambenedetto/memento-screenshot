@@ -53,7 +53,7 @@ public final class Galleria extends Screen {
     private volatile Set<Path> visibili = Set.of();
     private List<Foto> mostrate = List.of();
     private List<Foto> ultimeTutte;
-    private Filtro filtro = Filtro.TUTTE;
+    private Filtro filtro = Filtro.MIE;
     private double scorrimento;
 
     private final Queue pronte = new Queue();
@@ -94,10 +94,10 @@ public final class Galleria extends Screen {
             lavoro.execute(() -> tutte = elenca());
         }
         int n = Filtro.values().length;
-        int w = Math.min(84, (width - 16) / n - 3);
+        int w = Math.min(96, (width - 16) / n - 3);
         int x = (width - n * (w + 3)) / 2;
         for (Filtro f : Filtro.values()) {
-            addRenderableWidget(Button.builder(Component.literal(f.etichetta), b -> {
+            addRenderableWidget(Button.builder(Component.translatable(f.chiave()), b -> {
                 filtro = f;
                 scorrimento = 0;
                 chiudiIntera();
@@ -110,7 +110,7 @@ public final class Galleria extends Screen {
     private List<Foto> elenca() {
         List<Foto> out = new ArrayList<>();
         aggiungi(out, cartella, false);
-        aggiungi(out, cartella.resolve("ricordi"), true);
+        aggiungi(out, cartella.resolve(Archivio.CARTELLA), true);
         out.sort(Comparator.comparingLong(Foto::data).reversed());
         return out;
     }
@@ -238,11 +238,11 @@ public final class Galleria extends Screen {
         }
         super.extractRenderState(g, mx, my, delta);
         if (t == null) {
-            g.centeredText(font, "Cerco le foto...", width / 2, height / 2, 0xFFB0B0B0);
+            g.centeredText(font, Component.translatable("memento.galleria.cerco"), width / 2, height / 2, 0xFFB0B0B0);
             return;
         }
         if (mostrate.isEmpty()) {
-            g.centeredText(font, "Nessuna foto qui", width / 2, height / 2, 0xFFB0B0B0);
+            g.centeredText(font, Component.translatable("memento.galleria.vuota"), width / 2, height / 2, 0xFFB0B0B0);
             return;
         }
         scorrimento = Math.clamp(scorrimento, 0, scorrimentoMassimo());
@@ -266,7 +266,7 @@ public final class Galleria extends Screen {
             else dentro(g, m, x, y, CELLA_W, CELLA_H);
         }
         g.disableScissor();
-        g.centeredText(font, mostrate.size() + " foto", width / 2, height - 13, 0xFF909090);
+        g.centeredText(font, Component.translatable("memento.galleria.quante", mostrate.size()), width / 2, height - 13, 0xFF909090);
     }
 
     private static void dentro(GuiGraphicsExtractor g, Miniatura m, int x, int y, int w, int h) {
@@ -299,7 +299,7 @@ public final class Galleria extends Screen {
         g.fill(0, 0, width, height, 0xF0000000);
         Miniatura m = intera != null ? intera : miniature.get(f.file);
         if (m != null) dentro(g, m, 8, 8, width - 16, height - 30);
-        g.centeredText(font, f.file.getFileName() + "   " + (aperto + 1) + "/" + mostrate.size() + "   (frecce per scorrere, Esc per tornare)",
+        g.centeredText(font, Component.translatable("memento.galleria.intera", f.file.getFileName().toString(), aperto + 1, mostrate.size()),
                 width / 2, height - 14, 0xFFB0B0B0);
     }
 

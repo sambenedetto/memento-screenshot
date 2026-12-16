@@ -18,32 +18,32 @@ final class SchermataConfig {
         b.setSavingRunnable(() -> c.salva(MementoClient.fileConfig()));
         ConfigEntryBuilder e = b.entryBuilder();
 
-        ConfigCategory quando = b.getOrCreateCategory(t("Quando scattare"));
-        si(quando, e, "Mod attiva", c.attiva, serie.attiva, v -> c.attiva = v);
-        si(quando, e, "Scatti a tempo", c.scattiATempo, serie.scattiATempo, v -> c.scattiATempo = v);
-        numero(quando, e, "Ogni quanti minuti", c.minuti, serie.minuti, 1, 120, v -> c.minuti = v);
-        numero(quando, e, "Non scattare se sono AFK da (minuti, 0 = scatta sempre)", c.minutiAfk, serie.minutiAfk, 0, 120, v -> c.minutiAfk = v);
-        si(quando, e, "Quando muoio", c.morte, serie.morte, v -> c.morte = v);
-        si(quando, e, "Quando prendo un achievement", c.progressi, serie.progressi, v -> c.progressi = v);
-        si(quando, e, "Quando batto Drago o Wither", c.boss, serie.boss, v -> c.boss = v);
+        ConfigCategory quando = b.getOrCreateCategory(t("memento.config.quando"));
+        si(quando, e, "memento.config.attiva", c.attiva, serie.attiva, v -> c.attiva = v);
+        si(quando, e, "memento.config.tempo", c.scattiATempo, serie.scattiATempo, v -> c.scattiATempo = v);
+        numero(quando, e, "memento.config.minuti", c.minuti, serie.minuti, 1, 120, v -> c.minuti = v);
+        numero(quando, e, "memento.config.afk", c.minutiAfk, serie.minutiAfk, 0, 120, v -> c.minutiAfk = v);
+        si(quando, e, "memento.config.morte", c.morte, serie.morte, v -> c.morte = v);
+        si(quando, e, "memento.config.progressi", c.progressi, serie.progressi, v -> c.progressi = v);
+        si(quando, e, "memento.config.boss", c.boss, serie.boss, v -> c.boss = v);
 
-        ConfigCategory come = b.getOrCreateCategory(t("Foto e ricordi"));
-        si(come, e, "Con HUD e chat", c.conHud, serie.conHud, v -> c.conHud = v);
-        si(come, e, "Mostra «Un anno fa eri qui»", c.unAnnoFa, serie.unAnnoFa, v -> c.unAnnoFa = v);
-        numero(come, e, "Spazio massimo (GB)", c.spazioMassimoGb, serie.spazioMassimoGb, 1, 500, v -> c.spazioMassimoGb = v);
+        ConfigCategory come = b.getOrCreateCategory(t("memento.config.foto"));
+        si(come, e, "memento.config.hud", c.conHud, serie.conHud, v -> c.conHud = v);
+        si(come, e, "memento.config.annofa", c.unAnnoFa, serie.unAnnoFa, v -> c.unAnnoFa = v);
+        numero(come, e, "memento.config.spazio", c.spazioMassimoGb, serie.spazioMassimoGb, 1, 500, v -> c.spazioMassimoGb = v);
 
-        ConfigCategory amici = b.getOrCreateCategory(t("Amici"));
-        si(amici, e, "Foto con gli amici", c.fotoAmici, serie.fotoAmici, v -> c.fotoAmici = v);
-        amici.addEntry(e.startStrList(t("Nickname degli amici"), c.amici).setDefaultValue(serie.amici)
+        ConfigCategory amici = b.getOrCreateCategory(t("memento.config.amici"));
+        si(amici, e, "memento.config.fotoamici", c.fotoAmici, serie.fotoAmici, v -> c.fotoAmici = v);
+        amici.addEntry(e.startStrList(t("memento.config.nickname"), c.amici).setDefaultValue(serie.amici)
                 .setExpanded(true).setSaveConsumer(v -> c.amici = new java.util.ArrayList<>(v)).build());
-        numero(amici, e, "Distanza massima (blocchi)", c.distanzaAmici, serie.distanzaAmici, 2, 64, v -> c.distanzaAmici = v);
-        numero(amici, e, "Per quanti secondi devi guardarlo", c.secondiAmici, serie.secondiAmici, 1, 60, v -> c.secondiAmici = v);
-        numero(amici, e, "Minuti tra due foto con lo stesso amico", c.minutiTraFotoAmico, serie.minutiTraFotoAmico, 1, 1440, v -> c.minutiTraFotoAmico = v);
+        numero(amici, e, "memento.config.distanza", c.distanzaAmici, serie.distanzaAmici, 2, 64, v -> c.distanzaAmici = v);
+        numero(amici, e, "memento.config.secondi", c.secondiAmici, serie.secondiAmici, 1, 60, v -> c.secondiAmici = v);
+        numero(amici, e, "memento.config.pausa", c.minutiTraFotoAmico, serie.minutiTraFotoAmico, 1, 1440, v -> c.minutiTraFotoAmico = v);
         return b.build();
     }
 
-    private static Component t(String s) {
-        return Component.literal(s);
+    private static Component t(String chiave) {
+        return Component.translatable(chiave);
     }
 
     private static void si(ConfigCategory cat, ConfigEntryBuilder e, String nome, boolean ora, boolean serie, Consumer<Boolean> salva) {

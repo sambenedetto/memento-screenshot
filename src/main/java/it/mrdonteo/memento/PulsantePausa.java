@@ -31,7 +31,7 @@ final class PulsantePausa {
             }
             Button b = Button.builder(Component.empty(), premuto -> mc.gui.setScreen(new Galleria(schermata)))
                     .bounds(x, y, 20, 20)
-                    .tooltip(Tooltip.create(Component.literal("Memento: i tuoi screenshot")))
+                    .tooltip(Tooltip.create(Component.translatable("memento.pausa")))
                     .build();
             Screens.getWidgets(schermata).add(b);
             ScreenEvents.afterExtract(schermata).register((s, g, mx, my, delta) -> {

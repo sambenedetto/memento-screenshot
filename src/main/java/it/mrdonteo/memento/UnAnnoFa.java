@@ -70,7 +70,7 @@ public final class UnAnnoFa implements HudElement {
         int x0 = g.guiWidth() - w - 10, y0 = 10;
         g.fill(x0 - 4, y0 - 4, x0 + w + 4, y0 + h + 28, 0xE0101010);
         g.blit(ID, x0, y0, x0 + w, y0 + h, 0f, 1f, 0f, 1f);
-        g.text(mc.font, "Un anno fa eri qui", x0, y0 + h + 4, 0xFFFFD75E);
+        g.text(mc.font, net.minecraft.network.chat.Component.translatable("memento.annofa"), x0, y0 + h + 4, 0xFFFFD75E);
         g.text(mc.font, data, x0, y0 + h + 15, 0xFFB0B0B0);
     }
 }

@@ -10,9 +10,9 @@ Mod per Fabric (Minecraft 26.3) di **MrDonTeo**: scatta in silenzio i ricordi de
 - la galleria di tutti i tuoi screenshot, in gioco, dall'icona nel menu Esc (il tasto è facoltativo, lo assegni nei controlli).
 
 ## Installazione
-Nella cartella `mods`: `memento-1.2.0+26.3.jar`, Fabric API e, per le impostazioni in gioco, Mod Menu e Cloth Config.
+Nella cartella `mods`: `memento-1.3.0+26.3.jar`, Fabric API e, per le impostazioni in gioco, Mod Menu e Cloth Config.
 
-Le foto finiscono in `.minecraft/screenshots/ricordi/`.
+Le foto finiscono in `.minecraft/screenshots/Memento/`.
 
 ## Compilare
 `.\compila.ps1` (serve Docker). Il jar esce in `build/libs/`.
