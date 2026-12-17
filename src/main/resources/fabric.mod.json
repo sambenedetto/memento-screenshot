@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "memento",
   "version": "${version}",
-  "name": "Memento",
+  "name": "Memento Screenshot",
   "description": "Scatta in silenzio i ricordi delle tue partite: ogni pochi minuti, quando muori, quando sblocchi un progresso e quando batti un boss.",
   "authors": ["MrDonTeo"],
   "icon": "assets/memento/icon.png",
